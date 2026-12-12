@@ -1,0 +1,39 @@
+{
+    "union": {
+        "operation_result": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+        ],
+        "operation_time": 2.400018274784088e-06
+    },
+    "intersection": {
+        "operation_result": [
+            4,
+            5,
+            6,
+            9
+        ],
+        "operation_time": 3.0999653972685337e-06
+    },
+    "difference_ab": {
+        "operation_result": [
+            1,
+            2,
+            3,
+            7,
+            8
+        ],
+        "operation_time": 1.400010660290718e-06
+    },
+    "difference_ba": {
+        "operation_result": [],
+        "operation_time": 6.00004568696022e-07
+    }
+}
