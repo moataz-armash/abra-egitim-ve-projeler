@@ -1,0 +1,49 @@
+{
+    "kitaplar": [
+        {
+            "kitap_adi": "suç ve geza",
+            "yazar": "Destoufiski",
+            "ISBN": "1234",
+            "toplam_kopya": 15,
+            "mevcut_kopya": 14
+        },
+        {
+            "kitap_adi": "oyun",
+            "yazar": "Robin Danger",
+            "ISBN": "11223344",
+            "toplam_kopya": 25,
+            "mevcut_kopya": 25
+        },
+        {
+            "kitap_adi": "Sefiller",
+            "yazar": "Victor Hugo",
+            "ISBN": "5555",
+            "toplam_kopya": 3,
+            "mevcut_kopya": 3
+        },
+        {
+            "kitap_adi": "Gerçek",
+            "yazar": "Moataz",
+            "ISBN": "332211",
+            "toplam_kopya": 10,
+            "mevcut_kopya": 10
+        },
+        {
+            "kitap_adi": "sakarya",
+            "yazar": "ahmet",
+            "ISBN": "111222",
+            "toplam_kopya": 5,
+            "mevcut_kopya": 4
+        }
+    ],
+    "oduncler": [
+        {
+            "ISBN": "1234",
+            "kullanici": "moataz"
+        },
+        {
+            "ISBN": "111222",
+            "kullanici": "moataz"
+        }
+    ]
+}
