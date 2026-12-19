@@ -1,0 +1,14 @@
+===== ATBASH İŞLEM RAPORU =====
+
+[1] İşlem türü : Şifreleme
+    Giriş dosyası : girdi.txt
+    Çıkış dosyası : sifreli_metin.txt
+    Süre (saniye) : 0.00003780
+
+[2] İşlem türü : Şifre çözme
+    Giriş dosyası : sifreli_metin.txt
+    Çıkış dosyası : cozulmus_metin.txt
+    Süre (saniye) : 0.00003720
+
+Karakter sayısı             : 117
+Çözülen metin orijinalle aynı: Evet

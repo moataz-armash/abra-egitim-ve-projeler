@@ -1,0 +1,2 @@
+Merhaba Dünya! Çalışkan öğrenciler, İstanbul'da şiir yazıyor.
+Python 3.14 ile Türkçe karakter desteği: ğüşıöç ĞÜŞİÖÇ.
