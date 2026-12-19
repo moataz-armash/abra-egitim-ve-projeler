@@ -1,0 +1,3 @@
+Java güçlü bir programlama dilidir. Java ile web, veri analizi ve yapay zeka projeleri geliştirilebilir!
+Bu dil öğrenmesi kolay bir dildir. Peki Java neden bu kadar popüler? Çünkü topluluğu büyük, kütüphaneleri zengindir.
+Java, yeni başlayanlar için de uzmanlar için de iyi bir seçimdir.

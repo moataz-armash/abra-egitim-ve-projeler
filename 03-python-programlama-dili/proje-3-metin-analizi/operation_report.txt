@@ -1,0 +1,20 @@
+===== METİN İŞLEM RAPORU =====
+
+--- Metin Analizi ---
+Toplam kelime sayısı   : 43
+En sık kullanılan kelime: python (4 kez)
+Cümle sayısı           : 6
+Ortalama kelime uzunluğu: 5.67
+
+--- Arama ---
+Aranan kelime   : python
+Eşleşme sayısı  : 4
+
+--- Değiştirme ---
+Yeni kelime              : Java
+Değiştirilen kelime sayısı: 4
+
+--- İşlem Süreleri (saniye) ---
+Analiz      : 0.00011170
+Arama       : 0.00001760
+Değiştirme  : 0.00021450
