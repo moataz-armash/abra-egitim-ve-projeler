@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": -37.57,
+      "left": -279.38,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": 44.8,
+      "left": 101.6,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 161.9, "left": -403.4, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 15.6, "left": 32.6, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 15.6,
+      "left": -5.8,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 90.35,
+      "left": 0,
+      "attrs": { "value": "220000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 119.15,
+      "left": -9.6,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -93.6,
+      "left": -7.8,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 178.8,
+      "left": 23,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 234.35,
+      "left": -9.6,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "lcd1:SCL", "nucleo:D8", "green", [ "h-19.2", "v173.1", "h-134.4", "v-105.74" ] ],
+    [ "nucleo:D2", "lcd1:SDA", "orange", [ "v4.94", "h-36.48", "v43.2", "h153.6", "v-192.2" ] ],
+    [ "nucleo:GND.9", "lcd1:GND", "black", [ "h11.52", "v-47.86", "h115.2", "v9.6" ] ],
+    [ "lcd1:VCC", "nucleo:5V.1", "red", [ "h-28.8", "v-134.3", "h-355.2", "v206.4", "h34.13" ] ],
+    [ "pot1:VCC", "nucleo:3V3.1", "red", [ "v-115.2", "h66.4" ] ],
+    [ "pot1:GND", "nucleo:GND.3", "black", [ "v-144", "h96" ] ],
+    [ "pot1:SIG", "nucleo:PA0", "green", [ "v0" ] ],
+    [ "r3:1", "nucleo:D9", "green", [ "v0" ] ],
+    [ "led3:A", "r3:2", "green", [ "v0" ] ],
+    [ "led3:C", "nucleo:GND.9", "green", [ "v0" ] ],
+    [ "r1:1", "nucleo:D7", "green", [ "v0" ] ],
+    [ "r1:2", "led1:A", "green", [ "v0" ] ],
+    [ "led1:C", "nucleo:GND.9", "green", [ "v0" ] ],
+    [ "bz1:2", "nucleo:D6", "green", [ "v0" ] ],
+    [ "bz1:1", "nucleo:GND.9", "green", [ "v0" ] ],
+    [ "led2:A", "r2:2", "green", [ "v0" ] ],
+    [ "led2:C", "nucleo:GND.9", "green", [ "v0" ] ],
+    [ "r2:1", "nucleo:D4", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
