@@ -1,62 +1,69 @@
-# Gömülü Sistem Projesi - İHA Batarya İzleme Sistemi
+# Gömülü Sistem Projesi - STM32 ile Servo Motor Açı Kontrolü ve UART Analizi
 
-Simülasyon bağlantısı: https://wokwi.com/projects/483956773139697665
+**Simülasyon:** https://wokwi.com/projects/484047397990872065
 
-STM32 Nucleo-C031C6 üzerinde, bir İHA'nın 3S LiPo bataryasının gerilimini izleyen
-ve duruma göre uyarı veren gömülü sistem. Batarya gerilimi potansiyometre ile
-simüle edilmiştir.
+STM32 NUCLEO-C031C6 kartı ile potansiyometre kullanılarak servo motorun açısı
+kontrol edilir. Açı değeri I2C LCD'de derece cinsinden gösterilir. Program başında
+UART üzerinden gönderilen "Program basladi" mesajı Logic Analyzer ile kaydedilip
+çözümlenmiştir.
 
 ## Kullanılan bileşenler
 | Bileşen | Görevi |
 |---|---|
-| STM32 Nucleo-C031C6 | Mikrodenetleyici |
-| Potansiyometre | Batarya gerilimi sensörü (analog giriş) |
-| 20x4 I2C LCD | Gerilim, yüzde ve durum gösterimi |
-| Yeşil / Sarı / Kırmızı LED + 1kΩ direnç | Durum göstergesi |
-| Buzzer | Kritik seviye sesli uyarı |
+| STM32 NUCLEO-C031C6 | Mikrodenetleyici |
+| Potansiyometre | Analog giriş (açı ayarı) |
+| Servo motor | Çıkış, 0–180° |
+| 20x4 I2C LCD | Açı değerinin gösterimi |
+| Logic Analyzer | UART sinyalinin kaydı (VCD) |
 
-## Bağlantı şeması
+## Pin bağlantıları
 | Bileşen | Pin | Nucleo pini |
 |---|---|---|
 | Potansiyometre | VCC / SIG / GND | 3V3 / A0 / GND |
-| Yeşil LED (direnç ile) | A / C | D9 (PWM) / GND |
-| Sarı LED (direnç ile) | A / C | D4 / GND |
-| Kırmızı LED (direnç ile) | A / C | D7 / GND |
-| Buzzer | 2 / 1 | D6 (PWM) / GND |
-| LCD | SDA / SCL | D14 (SDA) / D15 (SCL) |
+| Servo | PWM / V+ / GND | D9 / 5V / GND |
+| LCD | SDA / SCL / VCC / GND | D14 / D15 / 5V / GND |
+| Logic Analyzer | D0 / GND | TX/D1 / GND (ortak toprak) |
 
 ![Devre](devre.png)
 
 ## Çalışma mantığı
-1. **ADC:** `analogRead(A0)` potansiyometreden 0–1023 arası değer okur.
-2. Bu değer 9.00 V – 12.60 V aralığına (3S LiPo boş–dolu) dönüştürülür ve yüzde hesaplanır.
-3. Duruma göre çıkışlar kontrol edilir:
+1. **Potansiyometre (ADC):** `analogRead(A0)` 0–3.3 V gerilimi 0–1023 arası sayıya çevirir.
+2. **Açı hesabı:** `map(adc, 0, 1023, 0, 180)` ile değer 0–180° aralığına dönüştürülür.
+3. **Servo (PWM):** `servo.write(aci)` açıya karşılık gelen PWM sinyalini üretir
+   (yaklaşık 1–2 ms darbe genişliği, 20 ms periyot).
+4. **LCD (I2C):** Açı yalnızca değiştiğinde ekrana yazılır, böylece ekran titremez.
+   Derece işareti için `(char)223` kullanılmıştır.
+5. **UART:** `setup()` içinde "Program basladi" mesajı bir kez gönderilir.
+   UART TX, D1 pinine yönlendirilmiş ve Logic Analyzer'ın D0 kanalına bağlanmıştır.
 
-| Yüzde | Durum | Çıkış |
+![Çalışma](calisma.png)
+
+## UART analizi
+- Ayarlar: **9600 baud, 8 veri biti, parite yok, 1 stop biti (8N1)**
+- Kayıt: `wokwi-logic.vcd`
+- Çözümleme: Online Logic Analyzer, UART decoder, kanal D0
+
+![UART sinyali](uart_sinyal.png)
+
+**UART çerçevesi:**
+| Bölüm | Seviye | Açıklama |
 |---|---|---|
-| > %50 | NORMAL | Yeşil LED, parlaklığı yüzdeye göre **PWM** ile ayarlanır |
-| %20 – %50 | DUSUK | Sarı LED (dijital çıkış) |
-| < %20 | KRITIK | Kırmızı LED + buzzer (**PWM** ile ses) |
+| Boşta (idle) | 1 (HIGH) | Hat veri yokken yüksek seviyede bekler |
+| Start biti | 0 (LOW) | Hattın düşmesi yeni bir karakterin başladığını bildirir |
+| 8 veri biti | 0 / 1 | Karakter, en düşük anlamlı bit (LSB) önce gönderilir |
+| Stop biti | 1 (HIGH) | Hat tekrar yükselir, karakter biter |
 
-4. **I2C:** Gerilim, yüzde ve durum LCD ekranda gösterilir.
-5. Döngü her 200 ms'de tekrarlanır.
+**Örnek - "P" karakteri:** `0x50 = 01010000`, LSB önce gönderildiği için hatta
+`0 0 0 0 1 0 1 0` sırasıyla görünür:
 
-## Test sonuçları
-| Pot konumu | Gerilim | Yüzde | Durum | Gözlem |
-|---|---|---|---|---|
-| En sonda | 12.60 V | %100 | NORMAL | Yeşil LED tam parlak |
-| Ortanın üstü | ~11.3 V | ~%65 | NORMAL | Yeşil LED daha sönük |
-| Ortanın altı | ~10.5 V | ~%40 | DUSUK | Sarı LED |
-| En başta | 9.00 V | %0 | KRITIK | Kırmızı LED + buzzer |
+    boşta(1) → start(0) → 0 0 0 0 1 0 1 0 → stop(1)
 
-(Ekran görüntüleri: test1.png – test4.png)
+**Zamanlama:**
+- 1 bit süresi = 1 / 9600 ≈ 104 µs
+- 1 karakter = 10 bit ≈ 1.04 ms
+- Mesaj: 15 karakter + `\r\n` = 17 bayt ≈ 17.7 ms
 
-## Karşılaşılan sorunlar ve çözümleri
-- **Sarı LED yanmadı:** LED ve bağlantılar yeniden kurulduğu hâlde çalışmadı. LED D4'e
-  taşınınca çalıştı; sorunun D8 pininde olduğu tespit edildi.
-- **Flash taşması:** STM32C031C6'nın 32 KB flash belleği yetmedi.
-  - `float` yerine 100 ile çarpılmış tam sayı kullanıldı (1137 = 11.37 V), ondalık nokta
-    sadece ekrana yazarken eklendi.
-  - `String` yerine `const char*`, `tone()` yerine PWM (`analogWrite`) kullanıldı.
-  - Seri port (UART) çıktısı test kodunda çalıştırıldı, ancak son sürümde bellek
-    yetmediği için kapatıldı.
+## Karşılaşılan sorunlar
+- **Flash belleği yetmedi:** STM32C031C6'nın 32 KB flash belleği, ayrı bir
+  `HardwareSerial` nesnesiyle 160 bayt aştı. Kartta zaten bulunan `Serial` nesnesi
+  `setRx(D0)` / `setTx(D1)` ile D0/D1 pinlerine yönlendirilerek sorun çözüldü.

@@ -18,49 +18,8 @@
       "attrs": { "pins": "i2c" }
     },
     { "type": "wokwi-potentiometer", "id": "pot1", "top": 161.9, "left": -403.4, "attrs": {} },
-    { "type": "wokwi-led", "id": "led1", "top": 15.6, "left": 32.6, "attrs": { "color": "red" } },
-    {
-      "type": "wokwi-led",
-      "id": "led3",
-      "top": 15.6,
-      "left": -5.8,
-      "attrs": { "color": "green" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r1",
-      "top": 90.35,
-      "left": 0,
-      "attrs": { "value": "220000" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r3",
-      "top": 119.15,
-      "left": -9.6,
-      "attrs": { "value": "1000" }
-    },
-    {
-      "type": "wokwi-buzzer",
-      "id": "bz1",
-      "top": -93.6,
-      "left": -7.8,
-      "attrs": { "volume": "0.1" }
-    },
-    {
-      "type": "wokwi-led",
-      "id": "led2",
-      "top": 178.8,
-      "left": 23,
-      "attrs": { "color": "yellow" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r2",
-      "top": 234.35,
-      "left": -9.6,
-      "attrs": { "value": "1000" }
-    }
+    { "type": "wokwi-servo", "id": "servo1", "top": 314.8, "left": 19.2, "attrs": {} },
+    { "type": "wokwi-logic-analyzer", "id": "logic1", "top": -114.85, "left": 105.6, "attrs": {} }
   ],
   "connections": [
     [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
@@ -72,17 +31,11 @@
     [ "pot1:VCC", "nucleo:3V3.1", "red", [ "v-115.2", "h66.4" ] ],
     [ "pot1:GND", "nucleo:GND.3", "black", [ "v-144", "h96" ] ],
     [ "pot1:SIG", "nucleo:PA0", "green", [ "v0" ] ],
-    [ "r3:1", "nucleo:D9", "green", [ "v0" ] ],
-    [ "led3:A", "r3:2", "green", [ "v0" ] ],
-    [ "led3:C", "nucleo:GND.9", "green", [ "v0" ] ],
-    [ "r1:1", "nucleo:D7", "green", [ "v0" ] ],
-    [ "r1:2", "led1:A", "green", [ "v0" ] ],
-    [ "led1:C", "nucleo:GND.9", "green", [ "v0" ] ],
-    [ "bz1:2", "nucleo:D6", "green", [ "v0" ] ],
-    [ "bz1:1", "nucleo:GND.9", "green", [ "v0" ] ],
-    [ "led2:A", "r2:2", "green", [ "v0" ] ],
-    [ "led2:C", "nucleo:GND.9", "green", [ "v0" ] ],
-    [ "r2:1", "nucleo:D4", "green", [ "v0" ] ]
+    [ "servo1:PWM", "nucleo:D9", "green", [ "h0" ] ],
+    [ "servo1:V+", "nucleo:5V.2", "red", [ "h0" ] ],
+    [ "servo1:GND", "nucleo:GND.2", "black", [ "h0" ] ],
+    [ "logic1:D0", "nucleo:D1", "green", [ "h0" ] ],
+    [ "logic1:GND", "nucleo:GND.9", "black", [ "h0" ] ]
   ],
   "dependencies": {}
 }
